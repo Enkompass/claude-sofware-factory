@@ -20,7 +20,6 @@
     "cn": "^0.5.2",
     "lucide-react": "^1.97.0",
     "next": "16.5.3",
-    "radix-ui": "^1.10.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-variants": "^4.2.2",

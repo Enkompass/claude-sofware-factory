@@ -1,6 +1,6 @@
 # AI App Factory: Implementation Plan
 
-Status: **awaiting approval**. Source requirements: `PROMPT.md`.
+Status: **approved and built**. Source requirements: `PROMPT.md`.
 
 ## 1. Intent
 
@@ -152,7 +152,7 @@ The orchestrator also rejects a QA fix that adds `ignoreBuildErrors` or edits th
 ```
 
 - **Stack:** latest Next.js 16 (App Router), TypeScript strict, Tailwind 4, Lucide, shadcn.io on Base UI.
-- **shadcn.io (via MCP):** `sidebar`, `file-tree`, `terminal`, `resizable` and `steps` components; the prompt composer and pipeline adapted from blocks such as `ai-prompt-input` and `ai-agent-workflow`. Blocks ship with demo data that gets replaced by live data.
+- **shadcn.io (via MCP):** `sidebar`, `resizable`, `steps`, `code-block` and `trace` components; the file tree and terminal follow the shadcn.io patterns of those names. No Pro blocks are included.
 - **Registry token:** the install URL carries your account token. It goes in `.env.local`, never in committed files.
 - **Logs:** a structured, virtualized log viewer instead of `xterm.js`. There is no interactive shell, so a terminal emulator adds nothing.
 - **Presets:** SaaS Dashboard, CRUD Tracker, AI Tool (with mocked model responses).
