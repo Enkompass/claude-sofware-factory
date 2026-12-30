@@ -15,7 +15,7 @@
     "@anthropic-ai/sandbox-runtime": "^0.0.84",
     "@ark-ui/react": "^5.40.3",
     "@base-ui/react": "^1.10.0",
-    "@tanstack/highlight": "^1.2.13",
+    "@tanstack/highlight": "^1.2.14",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.97.0",

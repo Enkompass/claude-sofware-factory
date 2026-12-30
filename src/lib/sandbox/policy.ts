@@ -2,9 +2,13 @@
 import os from "node:os";
 import path from "node:path";
 
+/** Per project, so one generated app cannot tamper with another's cached packages. */
+const npmCacheDir = (rootDir: string, workspaceDir: string) =>
+  path.join(rootDir, ".factory-data", "npm-cache", path.basename(workspaceDir));
+
 export function sandboxPolicy(rootDir: string, workspaceDir: string) {
   const home = os.homedir();
-  const npmCache = path.join(rootDir, ".factory-data", "npm-cache");
+  const npmCache = npmCacheDir(rootDir, workspaceDir);
   return {
     npmCache,
     network: {
@@ -20,6 +24,16 @@ export function sandboxPolicy(rootDir: string, workspaceDir: string) {
         path.join(home, ".ssh"),
         path.join(home, ".aws"),
         path.join(home, ".config", "gh"),
+        path.join(home, ".gnupg"),
+        path.join(home, ".netrc"),
+        path.join(home, ".npmrc"),
+        path.join(home, ".claude", "projects"),
+        path.join(home, ".claude", "history.jsonl"),
+        // Browser profiles hold cookies, including the factory's sign-in cookie.
+        path.join(home, "Library", "Application Support"),
+        path.join(home, "Library", "Cookies"),
+        path.join(home, "Library", "Containers"),
+        path.join(home, "Library", "Safari"),
         path.join(rootDir, ".env.local"),
         path.join(rootDir, ".factory-data", "token"),
       ],
@@ -30,9 +44,11 @@ export function sandboxPolicy(rootDir: string, workspaceDir: string) {
 }
 
 /** Environment for child processes: an allowlist, never the parent's secrets. */
-export function childEnv(rootDir: string): Record<string, string> {
+export function childEnv(rootDir: string, workspaceDir: string): Record<string, string> {
   const env: Record<string, string> = {
-    npm_config_cache: path.join(rootDir, ".factory-data", "npm-cache"),
+    npm_config_cache: npmCacheDir(rootDir, workspaceDir),
+    // ~/.npmrc is unreadable in the sandbox and may hold tokens.
+    npm_config_userconfig: "/dev/null",
     NEXT_TELEMETRY_DISABLED: "1",
   };
   for (const key of ["PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "TMPDIR", "CLAUDE_CONFIG_DIR"]) {
